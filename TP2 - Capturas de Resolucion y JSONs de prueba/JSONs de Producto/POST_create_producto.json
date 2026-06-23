@@ -1,0 +1,8 @@
+{
+  "nombre": "Silla de Oficina",
+  "categoria": "MUE-01",
+  "precio": 150.50,
+  "stock": 20,
+  "stock_minimo": 5,
+  "activo": true
+}

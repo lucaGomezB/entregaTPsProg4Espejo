@@ -1,18 +1,14 @@
-from sqlalchemy import create_all_engine
-from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import sessionmaker
+from sqlmodel import SQLModel, Session, create_engine
 
-# Estructura: postgresql://usuario:contraseña@host:puerto/nombre_bd
-SQLALCHEMY_DATABASE_URL = "postgresql://postgres:@localhost:5432/tu_base_de_datos"
+SQLALCHEMY_DATABASE_URL = "postgresql://postgres:@localhost:5432/bd_tp4_backend"
 
-engine = create_all_engine(SQLALCHEMY_DATABASE_URL)
-SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
-Base = declarative_base()
+engine = create_engine(SQLALCHEMY_DATABASE_URL, echo=False)
 
-# Dependencia para FastAPI
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
+
+def get_session():
+    with Session(engine) as session:
+        yield session
+
+
+def init_db():
+    SQLModel.metadata.create_all(engine)

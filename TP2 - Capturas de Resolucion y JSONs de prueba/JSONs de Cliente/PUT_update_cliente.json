@@ -1,0 +1,7 @@
+{
+  "nombre": "John",
+  "apellido": "Perez",
+  "email": "johnperez@yandex.ru",
+  "privilegio": "PREMIUM",
+  "activo": true
+}
