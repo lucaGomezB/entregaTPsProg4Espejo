@@ -9,6 +9,7 @@ from app.modules.CatalogoDeProductos.Producto.router import router as producto_r
 from app.modules.CatalogoDeProductos.Categoria.router import router as categoria_router
 from app.modules.CatalogoDeProductos.Ingrediente.router import router as ingrediente_router
 from app.modules.CatalogoDeProductos.UnidadMedida.router import router as unidad_medida_router
+from app.modules.VentasPagosTrazabilidad.Pedido.router import router as pedido_router
 
 
 @asynccontextmanager
@@ -39,6 +40,7 @@ def create_app() -> FastAPI:
     app.include_router(categoria_router)
     app.include_router(ingrediente_router)
     app.include_router(unidad_medida_router)
+    app.include_router(pedido_router)
 
     return app
 

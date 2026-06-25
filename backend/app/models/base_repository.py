@@ -1,6 +1,6 @@
 """BaseRepository — generic repository base class for data access."""
-from typing import Generic, TypeVar
-from sqlmodel import Session
+from typing import Generic, TypeVar, Optional, List
+from sqlmodel import Session, select, col
 
 T = TypeVar("T")
 
@@ -29,3 +29,31 @@ class BaseRepository(Generic[T]):
     def _is_soft_delete(self) -> bool:
         """Whether this model uses logical deletion (has deleted_at column)."""
         return hasattr(self.model_class, "deleted_at")
+
+    def add(self, entity: T) -> T:
+        """Register a new entity with the session."""
+        self.session.add(entity)
+        return entity
+
+    def update(self, entity: T) -> T:
+        """Merge an existing entity into the session (attach if detached)."""
+        return self.session.merge(entity)
+
+    def delete(self, entity: T) -> None:
+        """Mark an entity for deletion on next flush/commit."""
+        self.session.delete(entity)
+
+    def get_by_id(self, entity_id) -> Optional[T]:
+        """Fetch a single entity by primary key, filtering soft-deletes if applicable."""
+        statement = select(self.model_class).where(self._get_pk_attr() == entity_id)
+        if self._is_soft_delete:
+            statement = statement.where(col(self.model_class.deleted_at).is_(None))
+        return self.session.exec(statement).first()
+
+    def get_all(self, skip: int = 0, limit: int = 100) -> List[T]:
+        """Fetch all non-deleted entities, paginated."""
+        statement = select(self.model_class)
+        if self._is_soft_delete:
+            statement = statement.where(col(self.model_class.deleted_at).is_(None))
+        statement = statement.offset(skip).limit(limit)
+        return self.session.exec(statement).all()
