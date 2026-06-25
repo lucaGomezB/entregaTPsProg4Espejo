@@ -1,7 +1,0 @@
-{
-  "nombre": "John",
-  "apellido": "Perez",
-  "email": "johnperez@yandex.ru",
-  "privilegio": "BASICO",
-  "activo": true
-}

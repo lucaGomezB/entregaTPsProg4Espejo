@@ -1,12 +1,11 @@
-Ignora el directorio .vscode, que contiene una corrección fallida de VSC para que detecte las librerías de Python
-.vscode
-
-# Ignora node_modules
+Backend/.env
+Frontend/.env
 node_modules/
-
-# Ignora .env
-.env
-
-# Ignora log
-Logs/
-
+dist/
+build/
+__pycache__/
+*.pyc
+docs/50-preguntas-examen.md
+.engram
+openspec/
+docs/Recursos/mp.md

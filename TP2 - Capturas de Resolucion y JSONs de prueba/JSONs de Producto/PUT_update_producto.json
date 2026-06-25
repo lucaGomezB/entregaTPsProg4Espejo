@@ -1,8 +1,0 @@
-{
-  "nombre": "Silla de Oficina Ergonómica",
-  "categoria": "MUE-01",
-  "precio": 199.99,
-  "stock": 15,
-  "stock_minimo": 3,
-  "activo": true
-}
